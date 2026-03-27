@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Optimizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-border {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            padding: 2px;
+            border-radius: 12px;
+        }
+        .model-card {
+            transition: all 0.2s ease;
+        }
+        .model-card.selected {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            border-color: #6366f1 !important;
+        }
+        .output-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+        }
+        .copy-button:hover {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+        }
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">AI Prompt Optimizer</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Input Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Left Column - Inputs -->
+            <div class="space-y-6">
+                <!-- User Idea -->
+                <div class="gradient-border rounded-xl">
+                    <div class="bg-white rounded-xl p-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-comment-dots mr-2 text-primary"></i>
+                            Your Raw Idea
+                        </label>
+                        <textarea 
+                            id="userIdea" 
+                            placeholder="Describe what you want the AI to help you with..."
+                            class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- AI Model Selection -->
+                <div class="gradient-border rounded-xl">
+                    <div class="bg-white rounded-xl p-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-4">
+                            <i class="fas fa-microchip mr-2 text-secondary"></i>
+                            Preferred AI Model
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="model-card bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-lg p-4 cursor-pointer" data-model="ChatGPT">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-white font-bold text-sm">G</span>
+                                    </div>
+                                    <span class="font-medium text-blue-700">ChatGPT</span>
+                                </div>
+                            </div>
+                            <div class="model-card bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg p-4 cursor-pointer" data-model="Gemini">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-gem text-white text-sm"></i>
+                                    </div>
+                                    <span class="font-medium text-green-700">Gemini</span>
+                                </div>
+                            </div>
+                            <div class="model-card bg-gradient-to-br from-purple-50 to-violet-50 border-2 border-purple-200 rounded-lg p-4 cursor-pointer" data-model="Claude">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-white font-bold text-sm">C</span>
+                                    </div>
+                                    <span class="font-medium text-purple-700">Claude</span>
+                                </div>
+                            </div>
+                            <div class="model-card bg-gradient-to-br from-orange-50 to-red-50 border-2 border-orange-200 rounded-lg p-4 cursor-pointer" data-model="Qwen">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-white font-bold text-sm">Q</span>
+                                    </div>
+                                    <span class="font-medium text-orange-700">Qwen</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generateBtn" class="generate-btn w-full bg-gradient-to-r from-primary to-secondary text-white px-6 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all duration-200">
+                    <i class="fas fa-magic mr-2"></i> Generate Optimized Prompt
+                </button>
+            </div>
+
+            <!-- Right Column - Output Preview -->
+            <div class="gradient-border rounded-xl">
+                <div class="bg-white rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">
+                            <i class="fas fa-magic mr-2 text-secondary"></i>
+                            Optimized Prompt
+                        </h3>
+                        <button id="copyBtn" class="copy-button bg-gradient-to-r from-gray-200 to-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:text-white transition-all duration-200">
+                            <i class="fas fa-copy mr-2"></i> Copy Prompt
+                        </button>
+                    </div>
+                    <textarea id="outputArea" class="output-card rounded-lg p-6 h-96 w-full font-mono text-sm resize-none" readonly></textarea>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // State variables
+        let selectedModel = '';
+
+        // DOM Elements
+        const userIdeaInput = document.getElementById('userIdea');
+        const modelCards = document.querySelectorAll('.model-card');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const outputArea = document.getElementById('outputArea');
+
+        // Event Listeners
+        modelCards.forEach(card => {
+            card.addEventListener('click', function() {
+                modelCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedModel = this.getAttribute('data-model');
+            });
+        });
+
+        generateBtn.addEventListener('click', generateOptimizedPrompt);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        // Initialize first model as selected
+        if (modelCards.length > 0) {
+            modelCards[0].classList.add('selected');
+            selectedModel = modelCards[0].getAttribute('data-model');
+        }
+
+        function generateOptimizedPrompt() {
+            const userIdea = userIdeaInput.value.trim();
+            
+            if (!userIdea) {
+                alert('Please enter your raw idea first!');
+                return;
+            }
+            
+            if (!selectedModel) {
+                alert('Please select an AI model!');
+                return;
+            }
+            
+            // Generate the ACTUAL optimized prompt based on the user's input
+            const optimizedPrompt = `You are an expert in ${selectedModel} with deep knowledge of prompt engineering. Your task is to provide a comprehensive, high-quality response to the following request:
+
+"${userIdea}"
+
+Follow these guidelines:
+1. Provide detailed, actionable, and well-structured information
+2. Use clear examples where appropriate
+3. Ensure your response is tailored specifically for ${selectedModel}'s capabilities
+4. Include practical implementation steps if applicable
+5. Avoid generic or vague statements
+6. Focus on delivering maximum value to the user
+
+Your response should be professional, thorough, and immediately useful.`;
+            
+            // Display in output area (using textarea for proper copying)
+            outputArea.value = optimizedPrompt;
+        }
+
+        function copyToClipboard() {
+            const textToCopy = outputArea.value;
+            if (!textToCopy || textToCopy.trim() === '') {
+                return;
+            }
+            
+            // Select the text in the textarea
+            outputArea.select();
+            outputArea.setSelectionRange(0, 99999); // For mobile devices
+            
+            // Copy to clipboard
+            try {
+                document.execCommand('copy');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            } catch (err) {
+                // Fallback for modern browsers
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+
